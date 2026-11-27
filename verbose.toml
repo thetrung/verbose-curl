@@ -1,0 +1,11 @@
+[package]
+name = "verbose-curl"
+version = "0.1.0"
+description = "Pure VerBose-Lang zero-C-shim HTTP client wrapper for libcurl"
+license = "MIT"
+
+[lib]
+include_dir = "src"
+entry = "curl.vb"
+c_sources = []
+c_libs = ["curl"]

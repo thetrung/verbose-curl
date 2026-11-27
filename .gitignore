@@ -1,0 +1,7 @@
+*.ll
+*.o
+*.out
+.verbose/
+build/
+01_http_get
+test_curl

@@ -246,7 +246,7 @@ End Sub
 
 ' --- HTTP Requests ---
 
-Public Function CurlRequest(ByRef a As Arena, ByRef c As CurlClient, method As String, url As String, body As Pointer, bodyLen As Integer, headers() As String, headerCount As Integer) As CurlResp
+Public Function CurlRequest(ByRef a As Arena, ByRef c As CurlClient, method As String, url As String, body As Pointer, bodyLen As Long, headers() As String, headerCount As Integer) As CurlResp
   If IsNull(c.handle) Then
     Return CurlMakeErrResp(CURLE_FAILED_INIT, 0, CurlErrStr(CURLE_FAILED_INIT))
   End If
@@ -422,7 +422,7 @@ Public Function CurlGetHeaders(ByRef a As Arena, ByRef c As CurlClient, url As S
   Return CurlRequest(ByRef a, ByRef c, "GET", url, Pointer(0), 0, headers, headerCount)
 End Function
 
-Public Function CurlPostJsonLen(ByRef a As Arena, ByRef c As CurlClient, url As String, jsonBody As Pointer, bodyLen As Integer) As CurlResp
+Public Function CurlPostJsonLen(ByRef a As Arena, ByRef c As CurlClient, url As String, jsonBody As Pointer, bodyLen As Long) As CurlResp
   Dim hdrs(1) As String
   hdrs(0) = "Content-Type: application/json"
   Return CurlRequest(ByRef a, ByRef c, "POST", url, jsonBody, bodyLen, hdrs, 1)

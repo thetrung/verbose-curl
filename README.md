@@ -1,6 +1,6 @@
 # verbose-curl
 
-Pure **VerBose-Lang** (`v0.8.0+`) zero-C-shim HTTP client wrapper for `libcurl`.
+Pure **VerBose-Lang** (`v0.18.3+`) zero-C-shim HTTP client wrapper for `libcurl`.
 Repository: <https://github.com/thetrung/verbose-curl>
 
 - **100% Pure `.vb`**: Uses VerBose-Lang's native variadic `Declare Function` (`curl_easy_setopt`, `curl_easy_getinfo`) and `AddressOf(CurlWriteCb)` callback directly against `-lcurl` — zero `.c`/`.cpp` shims.
@@ -9,7 +9,7 @@ Repository: <https://github.com/thetrung/verbose-curl>
 
 ## Requirements
 
-- `verbose` (`v0.8.0+`)
+- `verbose` (`v0.18.3+`)
 - `libcurl` (`curl` development headers/shared library, linked with `-lcurl`)
 
 ## Installation (`vpm`)

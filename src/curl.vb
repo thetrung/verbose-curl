@@ -103,10 +103,8 @@ Private Function CurlCopyCStrArena(ByRef a As Arena, src As Pointer) As String
   If n <= 0 Then
     Return ""
   End If
+  ' No null check: ArenaAllocBytes fails loudly (abort) on exhaustion, never returns null.
   Dim dst As Pointer = ArenaAllocBytes(ByRef a, n + 1)
-  If IsNull(dst) Then
-    Return ""
-  End If
   memcpy(dst, src, Long(n))
   dst(n) = 0
   Return dst
@@ -379,11 +377,8 @@ Public Function CurlRequest(ByRef a As Arena, ByRef c As CurlClient, method As S
   Dim outLen As Integer = 0
   If (gb.len > Long(0)) And (Not IsNull(gb.buf)) Then
     outLen = Integer(gb.len)
+    ' No null check: ArenaAllocBytes fails loudly (abort) on exhaustion, never returns null.
     Dim arenaBuf As Pointer = ArenaAllocBytes(ByRef a, outLen + 1)
-    If IsNull(arenaBuf) Then
-      HeapFree(gb.buf)
-      Return CurlMakeErrResp(CURLE_OUT_OF_MEMORY, httpStatus, "arena allocation failed for response body")
-    End If
     memcpy(arenaBuf, gb.buf, gb.len)
     arenaBuf(outLen) = 0
     outBody = arenaBuf

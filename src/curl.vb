@@ -1,7 +1,7 @@
 ' verbose-curl: Idiomatic, zero-GC, Arena-friendly HTTP client for VerBose-Lang
 ' 100% pure VerBose-Lang — links directly against system libcurl (-lcurl).
 
-Include "curl_ffi.vb"
+Import curl_ffi
 
 Declare Function memcpy(dst As Pointer, src As Pointer, n As Long) As Pointer
 

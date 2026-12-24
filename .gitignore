@@ -10,3 +10,4 @@ test_curl
 .vpkg/
 build/
 verbose.lock
+*.inc

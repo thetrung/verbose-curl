@@ -13,3 +13,4 @@ test: install
 
 clean:
 	rm -rf .vpkg build *.ll *.o
+	find . -name '*.inc' -delete

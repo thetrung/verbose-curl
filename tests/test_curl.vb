@@ -3,7 +3,7 @@
 '   verbose test tests/test_curl.vb -I src -lcurl
 '   verbose test tests/test_curl.vb --bounds-check -I src -lcurl
 
-Include "curl.vb"
+Import curl
 
 Declare Function strcmp(a As Pointer, b As Pointer) As Integer
 Declare Function strstr(haystack As Pointer, needle As Pointer) As Pointer

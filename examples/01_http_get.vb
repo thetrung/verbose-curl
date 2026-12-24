@@ -2,7 +2,7 @@
 ' Build & run:
 '   /home/thetrung/Documents/verbose-lang/verbose examples/01_http_get.vb -I src -lcurl -o /tmp/01_http_get && /tmp/01_http_get
 
-Include "curl.vb"
+Import curl
 
 Public Function main() As Integer
   Dim initRc As Integer = CurlGlobalInit()

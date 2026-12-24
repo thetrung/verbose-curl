@@ -3,6 +3,7 @@ name = "verbose-curl"
 version = "0.1.0"
 description = "Pure VerBose-Lang zero-C-shim HTTP client wrapper for libcurl"
 license = "MIT"
+std_dir = "../verbose-lang/std"
 
 [lib]
 include_dir = "src"

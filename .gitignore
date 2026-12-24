@@ -5,3 +5,8 @@
 build/
 01_http_get
 test_curl
+
+# vpm generated
+.vpkg/
+build/
+verbose.lock
